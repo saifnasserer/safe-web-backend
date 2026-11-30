@@ -1,0 +1,27 @@
+networks:
+  laapak-network:
+    external: true
+    name: laapak-network
+
+services:
+  safe-backend:
+    image: saifnasser/safe-web:backend-latest
+    container_name: safe-backend
+    environment:
+      - DATABASE_URL=postgres://safeweb:${SAFEWEB_DB_PASSWORD}@postgres-db:5432/safeweb_medusa?sslmode=disable
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=${JWT_SECRET}
+      - COOKIE_SECRET=${COOKIE_SECRET}
+      - STORE_CORS=${STORE_CORS}
+      - ADMIN_CORS=${ADMIN_CORS}
+      - AUTH_CORS=${AUTH_CORS}
+    networks:
+      - laapak-network
+    ports:
+      - "9002:9000"
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
