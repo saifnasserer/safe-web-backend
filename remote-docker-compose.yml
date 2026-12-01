@@ -18,7 +18,7 @@ services:
     networks:
       - laapak-network
     ports:
-      - "9002:9000"
+      - "9005:9000"
     restart: always
     deploy:
       resources:
