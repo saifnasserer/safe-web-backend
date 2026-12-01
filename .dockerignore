@@ -1,0 +1,9 @@
+.git
+.github
+.turbo
+**/node_modules
+**/.medusa
+**/.next
+**/.env
+**/.env.*
+npm-debug.log*
