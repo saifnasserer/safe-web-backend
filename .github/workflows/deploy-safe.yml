@@ -5,6 +5,11 @@ on:
     branches: [ main ]
     paths:
       - 'apps/backend/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.npmrc'
+      - 'turbo.json'
+      - '.dockerignore'
       - 'remote-docker-compose.yml'
       - '.github/workflows/deploy-safe.yml'
   workflow_dispatch:
@@ -36,7 +41,7 @@ jobs:
       - name: Build and push backend image
         uses: docker/build-push-action@v5
         with:
-          context: ./apps/backend
+          context: .
           file: ./apps/backend/Dockerfile
           push: true
           tags: ${{ env.IMAGE_NAME }}:backend-latest
